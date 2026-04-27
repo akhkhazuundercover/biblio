@@ -1,4 +1,4 @@
-# Bibliothèque Universitaire en Ligne (BUL)
+# Bibliothèque Universitaire en Ligne 
 
 Plateforme web de gestion et consultation de documents numeriques pour les universites.
 
