@@ -22,12 +22,13 @@ $users = $pdo->query("SELECT id, name, email, role FROM users")->fetchAll();
     </header>
     <div class="admin-menu">
         <a href="manage_users.php" class="btn" >Users</a>
-        <a href="manage_loans.php" class="btn"> Loans</a>
+        <a href="manage_loans.php" class="btn">Loans</a>
     </div>
     <?php foreach ($docs as $doc): ?>
         <div class="doc-card">
             <h3><?= htmlspecialchars($doc['title']) ?></h3>
-            <p><?= htmlspecialchars($doc['author']) ?> | <?= htmlspecialchars($doc['category']) ?></p>
+            <p><?= htmlspecialchars($doc['author']) ?> | <?= htmlspecialchars($doc['category']) ?> | <?= htmlspecialchars($doc['added_by']) ?></p>
+            <a href="uploads/<?= urlencode($doc['file_path'] ?? '') ?>"target="_blank" class="btn btn-secondary"> Read PDF</a>
             <a href="download.php?file=<?= urlencode($doc['file_path'] ?? '') ?>" class="btn"> Download</a>
             <a href="upload.php" class="btn">+ Upload New Document</a>
             <a href="delete.php?id=<?= $doc['id'] ?>" class="btn btn-danger" onclick="return confirm('Delete document?')">Delete</a>

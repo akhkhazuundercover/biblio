@@ -5,7 +5,7 @@ if (!isset($_SESSION)) {
     session_start();
 }
 
-$allowedRoles = ['enseignant']; // supports both just in case
+$allowedRoles = ['enseignant']; 
 
 if (!isset($_SESSION['user_id']) || !in_array($_SESSION['role'], $allowedRoles)) {
     header('Location: login.php');
@@ -44,6 +44,7 @@ $docs = $pdo->query("SELECT * FROM documents ORDER BY id DESC")->fetchAll();
             <h3><?= htmlspecialchars($doc['title']) ?></h3>
             <p><?= htmlspecialchars($doc['author']) ?> | <?= htmlspecialchars($doc['category']) ?></p>
             <a href="download.php?file=<?= urlencode($doc['file_path'] ?? '') ?>" class="btn"> Download</a>
+            <a href="uploads/<?= urlencode($doc['file_path'] ?? '') ?>"target="_blank" class="btn btn-secondary"> Read PDF</a>
             <a href="delete.php?id=<?= $doc['id'] ?>" class="btn btn-danger" onclick="return confirm('Delete document?')"> Delete</a>
         </div>
     <?php endforeach; ?>

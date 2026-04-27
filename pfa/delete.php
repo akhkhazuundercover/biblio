@@ -1,6 +1,6 @@
 <?php
 require_once 'config.php';
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] == 'etudiant') {
     die('Access denied');
 }
 $id = $_GET['id'] ?? 0;

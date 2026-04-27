@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
 <div class="login-box">
-    <h2>📘 UnivLIB Login</h2>
+    <h2>📘 Bibliothèque Universitaire en Ligne Login</h2>
 
     <?php if ($error) echo "<p class='error'>$error</p>"; ?>
 

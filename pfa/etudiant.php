@@ -26,6 +26,7 @@ $docs = $pdo->query("SELECT * FROM documents")->fetchAll();
             <h3><?= htmlspecialchars($doc['title']) ?></h3>
             <p>Author: <?= htmlspecialchars($doc['author']) ?> | Category: <?= htmlspecialchars($doc['category']) ?></p>
             <a href="download.php?file=<?= urlencode($doc['file_path'] ?? '') ?>" class="btn"> Download</a>
+            <a href="uploads/<?= urlencode($doc['file_path'] ?? '') ?>"target="_blank" class="btn btn-secondary"> Read PDF</a>
         </div>
     <?php endforeach; ?>
 </div>
