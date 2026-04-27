@@ -46,7 +46,7 @@ Le Product Backlog est priorise par le Product Owner.
 ## Installation (exemple avec XAMPP)
 
 1. Cloner le depot
-   git clone https://github.com/votre-utilisateur/bibliotheque-universitaire-en-ligne.git
+   git clone git@github.com:akhkhazuundercover/biblio.git
 
 2. Demarrer XAMPP (Apache + MySQL)
 
